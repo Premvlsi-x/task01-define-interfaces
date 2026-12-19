@@ -1,0 +1,24 @@
+# Validation run log (synthetic practice data only)
+# run date: 2026-12-19
+
+$ python3 work/validate_interface.py input/original/practice-data.csv
+PASS - input/original/practice-data.csv
+exit=0
+
+$ python3 work/validate_interface.py input/synthetic/SYNTHETIC_T02_empty.csv
+FAIL (1 issue(s)) - input/synthetic/SYNTHETIC_T02_empty.csv
+  - input is empty (no header, no rows)
+exit=1
+
+$ python3 work/validate_interface.py input/synthetic/SYNTHETIC_T02_missing_value.csv
+FAIL (1 issue(s)) - input/synthetic/SYNTHETIC_T02_missing_value.csv
+  - line 6: value missing (do not silently fill)
+exit=1
+
+$ python3 work/validate_interface.py input/synthetic/SYNTHETIC_T03_constraint_violation.csv
+FAIL (2 issue(s)) - input/synthetic/SYNTHETIC_T03_constraint_violation.csv
+  - line 3: value 250 outside documented range 0-100
+  - line 8: unknown sensor 'pressure'
+exit=1
+
+6f5d8d56d99f12ff550b38f4541d94d1ff35ab2aa442d00bc5d5c5357cc0eaea  input/original/practice-data.csv

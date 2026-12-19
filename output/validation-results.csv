@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,PASS with 24 rows and 6 expected fields and no errors,PASS exit 0 with 24 rows and header matches; no issues reported,PASS,output/validation_log.txt entry 1 and input/original/practice-data.csv sha256 6f5d8d56
+T02,Missing or empty input,Empty file rejected with explicit message; blank value flagged not silently filled,Empty file FAIL input is empty; blank value on line 6 FAIL value missing,PASS,output/validation_log.txt entries 2 and 3; files in input/synthetic/ labeled SYNTHETIC_T02
+T03,Constraint violation,Out-of-range value 250 and unknown sensor pressure flagged,Line 3 value 250 outside 0-100; line 8 unknown sensor pressure; exit 1,PASS,output/validation_log.txt entry 4; file input/synthetic/SYNTHETIC_T03_constraint_violation.csv
